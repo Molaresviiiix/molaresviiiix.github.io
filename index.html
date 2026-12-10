@@ -241,21 +241,19 @@
       return await resp.json();
     }
 
-    async function pedirCodigo() {
+      async function pedirCodigo() {
       const frc = document.getElementById('inp-login-fracao').value.trim().toUpperCase();
       const eml = document.getElementById('inp-login-email').value.trim();
       const msgEl = document.getElementById('msg-login');
 
       if (!frc || !eml) {
         msgEl.innerText = 'Preencha a sua fração e o seu email.';
-        alert('Preencha a sua fração e o seu email.');
         return;
       }
 
       const token = (typeof grecaptcha !== 'undefined') ? grecaptcha.getResponse() : '';
       if (!token) {
         msgEl.innerText = 'Por favor, confirme a caixa "Não sou um robô".';
-        alert('Por favor, confirme a caixa "Não sou um robô".');
         return;
       }
 
@@ -271,7 +269,6 @@
         grecaptcha.reset();
         if (res.erro) {
           msgEl.innerText = res.erro;
-          alert(res.erro);
           return;
         }
         fracaoAtual = frc;
@@ -282,7 +279,6 @@
         btn.disabled = false;
         btn.innerText = 'Receber Código no Email';
         msgEl.innerText = 'Erro de ligação: ' + err.message;
-        alert('Erro de ligação: ' + err.message);
       }
     }
 
