@@ -231,9 +231,10 @@
     let fracaoAtual = '';
     let dadosClienteAtual = null;
 
-    async function chamarApi(dados) {
+        async function chamarApi(dados) {
       const resp = await fetch(API_URL, {
         method: 'POST',
+        redirect: 'follow',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(dados)
       });
@@ -243,27 +244,45 @@
     async function pedirCodigo() {
       const frc = document.getElementById('inp-login-fracao').value.trim().toUpperCase();
       const eml = document.getElementById('inp-login-email').value.trim();
-      const token = grecaptcha.getResponse();
       const msgEl = document.getElementById('msg-login');
 
-      if (!frc || !eml) { msgEl.innerText = 'Preencha a sua fração e o seu email.'; return; }
-      if (!token) { msgEl.innerText = 'Por favor, confirme a caixa "Não sou um robô".'; return; }
+      if (!frc || !eml) {
+        msgEl.innerText = 'Preencha a sua fração e o seu email.';
+        alert('Preencha a sua fração e o seu email.');
+        return;
+      }
+
+      const token = (typeof grecaptcha !== 'undefined') ? grecaptcha.getResponse() : '';
+      if (!token) {
+        msgEl.innerText = 'Por favor, confirme a caixa "Não sou um robô".';
+        alert('Por favor, confirme a caixa "Não sou um robô".');
+        return;
+      }
 
       const btn = document.getElementById('btn-pedir');
-      btn.disabled = true; btn.innerText = 'A verificar...'; msgEl.innerText = '';
+      btn.disabled = true;
+      btn.innerText = 'A enviar código...';
+      msgEl.innerText = '';
 
       try {
         const res = await chamarApi({ acao: 'pedirOtp', fracao: frc, email: eml, token: token });
-        btn.disabled = false; btn.innerText = 'Receber Código no Email';
+        btn.disabled = false;
+        btn.innerText = 'Receber Código no Email';
         grecaptcha.reset();
-        if (res.erro) { msgEl.innerText = res.erro; return; }
+        if (res.erro) {
+          msgEl.innerText = res.erro;
+          alert(res.erro);
+          return;
+        }
         fracaoAtual = frc;
         document.getElementById('email-mascarado').innerText = eml;
         document.getElementById('passo-1-fracao').style.display = 'none';
         document.getElementById('passo-2-codigo').style.display = 'block';
       } catch (err) {
-        btn.disabled = false; btn.innerText = 'Receber Código no Email';
-        msgEl.innerText = 'Erro de ligação ao servidor. Tente novamente.';
+        btn.disabled = false;
+        btn.innerText = 'Receber Código no Email';
+        msgEl.innerText = 'Erro de ligação: ' + err.message;
+        alert('Erro de ligação: ' + err.message);
       }
     }
 
