@@ -442,12 +442,17 @@
         alert('Erro ao reportar avaria.');
       }
     }
-  </script>
   <script>
     if (window.self !== window.top) {
       document.body.style.zoom = "1.25";
+      const rc = document.querySelector('.g-recaptcha');
+      if (rc) {
+        rc.style.transform = "scale(0.76)";
+        rc.style.transformOrigin = "center";
+      }
     }
   </script>
+
 
 </body>
 
