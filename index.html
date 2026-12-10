@@ -444,15 +444,18 @@
     }
   <script>
     if (window.self !== window.top) {
-      document.body.style.zoom = "1.25";
-      const rc = document.querySelector('.g-recaptcha');
-      if (rc) {
-        rc.style.transform = "scale(0.76)";
-        rc.style.transformOrigin = "center";
-      }
+      const styleIframe = document.createElement('style');
+      styleIframe.innerHTML = `
+        body, input, select, button, p, td, th, div { font-size: 16px !important; }
+        h3 { font-size: 19px !important; }
+        label { font-size: 14px !important; }
+        footer { font-size: 12px !important; }
+        .g-recaptcha { transform: scale(0.82) !important; transform-origin: center !important; }
+        #btn-pedir, #btn-validar { position: relative; z-index: 20; touch-action: manipulation; }
+      `;
+      document.head.appendChild(styleIframe);
     }
   </script>
-
 
 </body>
 
