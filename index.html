@@ -30,14 +30,8 @@
     .badge-red { background: #fee2e2; color: #991b1b; }
     .badge-blue { background: #dbeafe; color: #1e40af; }
     footer { margin-top: 14px; padding-top: 10px; font-size: 11.5px; color: #64748b; line-height: 1.45; border-top: 1px solid #cbd5e1; word-break: break-word; }
-.link-fullscreen {
-  display: none;
-  margin-left: 8px;
-  font-size: 11px;
-  color: #bfdbfe;
-  text-decoration: underline;
-  white-space: nowrap;
-}
+    .link-fullscreen {display: none; background: #2563eb; color: #fff; padding: 5px 10px; border-radius: 12px; font-size: 11.5px; font-weight: bold; text-decoration: none; white-space: nowrap; }
+
     @media (max-width: 700px) {
       body { padding: 6px; }
       .top-banner { padding: 10px 14px !important; margin-bottom: 10px !important; }
@@ -71,13 +65,12 @@
   <div class="top-banner" style="max-width:1160px; margin:0 auto 14px auto; background:#1e3a8a; color:#fff; padding:12px 18px; border-radius:8px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
     <div>
       <strong style="font-size:15px; letter-spacing:0.5px;">EDIFÍCIO MOLARES VIII e IX</strong>
-      <span style="font-size:11.5px; color:#bfdbfe; display:block;">
-        Portal Privado de Consulta do Condómino
-        <a class="link-fullscreen" href="https://molaresviiiix.github.io/index.html" target="_blank" rel="noopener noreferrer">Ecrã inteiro ↗</a>
-      </span>
+      <span style="font-size:11.5px; color:#bfdbfe; display:block;">Portal Privado de Consulta do Condómino</span>
     </div>
-    <span style="background:#2563eb; padding:4px 10px; border-radius:12px; font-size:11px; font-weight:bold; white-space:nowrap;">Acesso Seguro OTP</span>
+    <span class="badge-otp" style="background:#2563eb; padding:4px 10px; border-radius:12px; font-size:11px; font-weight:bold; white-space:nowrap;">Acesso Seguro OTP</span>
+    <a class="link-fullscreen" href="https://github.io" target="_blank" rel="noopener noreferrer">Ecrã inteiro ↗</a>
   </div>
+
 
   <!-- 1. ECRÃ DE LOGIN (CÓDIGO ENVIADO POR EMAIL) -->
   <div id="ecra-login" class="card login-box">
@@ -479,7 +472,7 @@
       }
     }
   </script>
-  <script>
+   <script>
     if (window.self !== window.top) {
       const styleIframe = document.createElement('style');
       styleIframe.innerHTML = `
@@ -489,13 +482,13 @@
         footer { font-size: 12px !important; }
         .g-recaptcha { transform: scale(0.82) !important; transform-origin: center !important; }
         #btn-pedir, #btn-validar { position: relative; z-index: 20; touch-action: manipulation; }
-        @media (max-width: 700px) {
-          .link-fullscreen { display: inline-block; }
-        }
+        .badge-otp { display: none !important; }
+        .link-fullscreen { display: inline-block !important; font-size: 12px !important; }
       `;
       document.head.appendChild(styleIframe);
     }
   </script>
+
 </body>
 
 </html>
