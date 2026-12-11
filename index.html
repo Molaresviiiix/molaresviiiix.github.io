@@ -92,7 +92,7 @@
         Código enviado para <b id="email-mascarado"></b> (válido 10 min).
       </p>
       <label>Código de Verificação (6 dígitos)</label>
-      <input type="text" id="inp-codigo-otp" maxlength="6" placeholder="000000" style="text-align:center; font-size:18px; letter-spacing:5px; font-weight:bold;">
+      <input type="text" id="inp-codigo-otp" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="6" placeholder="000000" style="text-align:center; font-size:18px; letter-spacing:5px; font-weight:bold;">
       <button class="btn-green" id="btn-validar" onclick="validarCodigo()">Entrar na Minha Área</button>
       <button class="btn-sm" style="width:100%; margin-top:8px;" onclick="voltarPasso1()">Escolher outra fração</button>
     </div>
@@ -477,7 +477,7 @@
     if (window.self !== window.top) {
       const styleIframe = document.createElement('style');
       styleIframe.innerHTML = `
-        body, input, select, button, p { font-size: 16px !important; }
+        body, input, select, p { font-size: 16px !important; }
         h3 { font-size: 19px !important; }
         label { font-size: 14px !important; }
         footer { font-size: 12px !important; }
