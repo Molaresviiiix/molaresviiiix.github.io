@@ -47,6 +47,44 @@
     .public-list a { color: #1e3a8a; font-weight: bold; text-decoration: none; white-space: nowrap; }
     .public-note { margin: 10px 0 0 0; font-size: 12.5px; color: #64748b; line-height: 1.45; }
 
+        .footer-wrap { max-width: 1160px; margin: 14px auto 0 auto; }
+    .footer-contacts {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px 10px 0 0;
+      padding: 18px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 24px;
+    }
+    .footer-item { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
+    .footer-ico { width: 20px; height: 20px; color: #1e3a8a; flex-shrink: 0; margin-top: 2px; }
+    .footer-label {
+      font-size: 11.5px;
+      font-weight: bold;
+      letter-spacing: 0.4px;
+      color: #1e293b;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+    .footer-val { font-size: 13.5px; color: #475569; line-height: 1.45; word-break: break-word; }
+    .footer-val a { color: #1e3a8a; font-weight: bold; text-decoration: none; }
+    .footer-bar {
+      margin: 0;
+      padding: 12px 16px;
+      background: #e2e8f0;
+      border: 1px solid #cbd5e1;
+      border-top: none;
+      border-radius: 0 0 10px 10px;
+      text-align: center;
+      font-size: 12px;
+      color: #475569;
+      line-height: 1.45;
+    }
+    .piquete-nome { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .piquete-ico { width: 17px; height: 17px; color: #1e3a8a; flex-shrink: 0; }
+
+    
     @media (max-width: 700px) {
       body { padding: 6px; }
       .banner-logo { height: 30px; }
@@ -70,6 +108,9 @@
       .btn-sm { padding: 6px 10px; font-size: 12.5px; }
       .txt-desktop { display: none; }
       .txt-mobile { display: inline; }
+      .footer-contacts { grid-template-columns: 1fr; gap: 14px; padding: 14px 12px; }
+      .footer-bar { padding: 10px 12px; font-size: 11.5px; }
+
     }
     @media (max-width: 360px) {
       .g-recaptcha { transform: scale(0.82); transform-origin: center; }
@@ -121,16 +162,54 @@
 
      <div class="card public-box">
       <h3>Piquetes e Emergências</h3>
-      <ul class="public-list">
+       <ul class="public-list">
         <li>
-          <span>Elevadores (Orona 24h)</span>
+          <span class="piquete-nome">
+            <svg class="piquete-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm5 4-3.5 4h7L12 6zm0 12 3.5-4h-7L12 18z"/>
+            </svg>
+            Elevadores (Orona 24h)
+          </span>
           <span><a href="tel:220906900">220 906 900</a> / <a href="tel:808200747">808 200 747</a></span>
         </li>
-        <li><span>Eletricidade (E-Redes 24h)</span><a href="tel:800506506">800 506 506</a></li>
-        <li><span>Águas (Veolia Valongo)</span><a href="tel:224219040">224 219 040</a></li>
-        <li><span>Bombeiros Vol. Ermesinde</span><a href="tel:229774370">229 774 370</a></li>
-        <li><span>Emergência nacional</span><a href="tel:112">112</a></li>
+        <li>
+          <span class="piquete-nome">
+            <svg class="piquete-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/>
+            </svg>
+            Eletricidade (E-Redes 24h)
+          </span>
+          <a href="tel:800506506">800 506 506</a>
+        </li>
+        <li>
+          <span class="piquete-nome">
+            <svg class="piquete-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2.69S6 9.5 6 14a6 6 0 0 0 12 0c0-4.5-6-11.31-6-11.31z"/>
+            </svg>
+            Águas (Veolia Valongo)
+          </span>
+          <a href="tel:224219040">224 219 040</a>
+        </li>
+        <li>
+          <span class="piquete-nome">
+            <svg class="piquete-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M13.5 2s.5 2.5-1.5 4.5S9 9.5 9 12a3 3 0 0 0 6 0c0-1.2-.5-2.2-1.2-3 .9.4 3.2 1.8 3.2 5a5 5 0 0 1-10 0c0-4.2 3.4-7.4 6.5-12z"/>
+            </svg>
+            Bombeiros Vol. Ermesinde
+          </span>
+          <a href="tel:229774370">229 774 370</a>
+        </li>
+        <li>
+          <span class="piquete-nome">
+            <svg class="piquete-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7V3z"/>
+            </svg>
+            Emergência nacional
+          </span>
+          <a href="tel:112">112</a>
+        </li>
       </ul>
+
     </div>
 
   </div>
@@ -273,11 +352,39 @@
     </div>
   </div>
 
-    <footer style="max-width:1160px; margin:14px auto 0 auto;">
-    <strong>Condomínio Edifício Molares VIII e IX</strong> • NIPC 501 905 009<br>
-    Rua Monsenhor Miguel Sampaio, 91, 117 e 126, 4445-290 Ermesinde •
-    <a href="mailto:molaresviii.ix@gmail.com" style="color:#1e3a8a; text-decoration:none; font-weight:bold;">molaresviii.ix@gmail.com</a>
-  </footer>
+     <div class="footer-wrap">
+    <div class="footer-contacts">
+      <div class="footer-item">
+        <svg class="footer-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/>
+        </svg>
+        <div>
+          <div class="footer-label">Morada</div>
+          <div class="footer-val">
+            Rua Monsenhor Miguel Sampaio, 91, 117 e 126<br>
+            4445-290 Ermesinde<br>
+            Portugal
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-item">
+        <svg class="footer-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+        </svg>
+        <div>
+          <div class="footer-label">E-mail</div>
+          <div class="footer-val">
+            <a href="mailto:molaresviii.ix@gmail.com">molaresviii.ix@gmail.com</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer-bar">
+      Condomínio Edifício Molares VIII e IX • NIPC 501 905 009
+    </footer>
+  </div>
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyWPzj7ZcUmpH-Zpibwd02y0G2Uq1BC2UOmFyiaA-mkvK5icXS3TSdjkmJP069nfhVSeQ/exec';
