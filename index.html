@@ -87,9 +87,9 @@
 
   <div id="ecra-login">
     <div class="card login-box">
-      <h3>Acesso à Área da Fração</h3>
+    <h3>Acesso à Área da Fração</h3>
       <p style="font-size:13.5px; color:#475569; margin:0 0 12px 0;">
-        Introduza a sua fração e o email registado na Administração para receber um código temporário.
+        Introduza a sua fração e o email registado para receber um código temporário e consultar quotas, recibos, atas e ocorrências.
       </p>
 
       <div id="passo-1-fracao">
@@ -104,9 +104,9 @@
         <button id="btn-pedir" class="btn-primary" onclick="pedirCodigo()">Receber Código no Email</button>
       </div>
 
-      <div id="passo-2-codigo" style="display:none;">
+           <div id="passo-2-codigo" style="display:none;">
         <p style="font-size:13.5px; color:#475569; margin:0 0 10px 0;">
-          Enviámos um código de 6 dígitos para <strong id="email-mascarado"></strong>.
+          Enviámos um código de 6 dígitos para <strong id="email-mascarado"></strong> (também no assunto do email).
         </p>
 
         <label for="inp-codigo-otp">Código de Verificação (6 dígitos)</label>
@@ -119,7 +119,7 @@
       <div id="msg-login" style="color:#dc2626; font-size:13.5px; font-weight:bold; margin-top:10px; min-height:18px;"></div>
     </div>
 
-       <div class="card public-box">
+     <div class="card public-box">
       <h3>Piquetes e Emergências</h3>
       <ul class="public-list">
         <li>
@@ -131,10 +131,6 @@
         <li><span>Bombeiros Vol. Ermesinde</span><a href="tel:229774370">229 774 370</a></li>
         <li><span>Emergência nacional</span><a href="tel:112">112</a></li>
       </ul>
-      <p class="public-note">
-        <strong>Avisos:</strong> depois de entrar, consulte o histórico de manutenções e use
-        <em>Editar Email / Tel.</em> se mudar de contacto. O código de 6 dígitos aparece também no assunto do email.
-      </p>
     </div>
 
   </div>
@@ -280,9 +276,8 @@
     <footer style="max-width:1160px; margin:14px auto 0 auto;">
     <strong>Condomínio Edifício Molares VIII e IX</strong> • NIPC 501 905 009<br>
     Rua Monsenhor Miguel Sampaio, 91, 117 e 126, 4445-290 Ermesinde •
-    <a href="mailto:molaresviii.ix@gmail.com" style="color:#1e3a8a; text-decoration:none; font-weight:bold;">molaresviii.ix@gmail.com</a><br>
-    Acesso reservado por código temporário (OTP). Os dados da fração só são carregados após validação.
-    </footer>
+    <a href="mailto:molaresviii.ix@gmail.com" style="color:#1e3a8a; text-decoration:none; font-weight:bold;">molaresviii.ix@gmail.com</a>
+  </footer>
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyWPzj7ZcUmpH-Zpibwd02y0G2Uq1BC2UOmFyiaA-mkvK5icXS3TSdjkmJP069nfhVSeQ/exec';
