@@ -84,7 +84,29 @@
     .piquete-nome { display: flex; align-items: center; gap: 8px; min-width: 0; }
     .piquete-ico { width: 17px; height: 17px; color: #1e3a8a; flex-shrink: 0; }
 
-    
+     .site-card {
+      max-width: 1220px;
+      width: 100%;
+      min-height: calc(100vh - 24px);
+      margin: 0 auto;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 18px 28px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+    .site-card .top-banner,
+    .site-card #ecra-area-cliente,
+    .site-card .footer-wrap {
+      max-width: none !important;
+      width: 100%;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+    }
+    .site-card .footer-wrap { margin-top: auto !important; padding-top: 14px; }
+     
     @media (max-width: 700px) {
       body { padding: 6px; }
       .banner-logo { height: 30px; }
@@ -110,6 +132,12 @@
       .txt-mobile { display: inline; }
       .footer-contacts { grid-template-columns: 1fr; gap: 14px; padding: 14px 12px; }
       .footer-bar { padding: 10px 12px; font-size: 11.5px; }
+       .site-card {
+        min-height: calc(100vh - 12px);
+        padding: 10px;
+        border-radius: 8px;
+      }
+
 
     }
     @media (max-width: 360px) {
@@ -118,6 +146,8 @@
   </style>
 </head>
 <body>
+  <div class="site-card">
+
   <div class="top-banner" style="max-width:1160px; margin:0 auto 14px auto; background:#1e3a8a; color:#fff; padding:12px 16px; border-radius:8px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
     <div style="display:flex; align-items:center; gap:10px; min-width:0;">
       <img src="./logo.png" alt="Edifício Molares VIII e IX" class="banner-logo">
@@ -385,7 +415,7 @@
       Condomínio Edifício Molares VIII e IX • NIPC 501 905 009
     </footer>
   </div>
-
+  </div>
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyWPzj7ZcUmpH-Zpibwd02y0G2Uq1BC2UOmFyiaA-mkvK5icXS3TSdjkmJP069nfhVSeQ/exec';
     let fracaoAtual = '';
