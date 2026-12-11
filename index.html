@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="pt">
-
+<html lang="pt-PT">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portal do Condómino - Edifício Molares VIII e IX</title>
-     <style>
+  <title>Edifício Molares VIII e IX — Portal do Condómino</title>
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+  <style>
     * { box-sizing: border-box; }
     html, body { max-width: 100%; overflow-x: hidden; }
     body { font-family: Arial, sans-serif; background: #f1f5f9; color: #1e293b; margin: 0; padding: 12px; font-size: 15px; }
@@ -18,6 +18,7 @@
     .btn-primary { background: #1e3a8a; }
     .btn-green { background: #15803d; }
     .btn-sm { background: #fff; color: #1e3a8a; border: 1px solid #cbd5e1; padding: 8px 12px; border-radius: 6px; font-size: 13.5px; font-weight: bold; cursor: pointer; text-decoration: none; display: inline-block; white-space: nowrap; }
+    .btn-pdf::before { content: "↓ "; font-weight: bold; }
     .txt-mobile { display: none; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
@@ -30,9 +31,21 @@
     .badge-red { background: #fee2e2; color: #991b1b; }
     .badge-blue { background: #dbeafe; color: #1e40af; }
     footer { margin-top: 14px; padding-top: 10px; font-size: 11.5px; color: #64748b; line-height: 1.45; border-top: 1px solid #cbd5e1; word-break: break-word; }
-    .link-fullscreen {display: none; background: #2563eb; color: #fff; padding: 5px 10px; border-radius: 12px; font-size: 11.5px; font-weight: bold; text-decoration: none; white-space: nowrap; }
-    .btn-pdf::before { content: "↓ "; font-weight: bold; }
-       
+
+    .public-box { max-width: 480px; margin: 0 auto 12px auto; text-align: left; }
+    .public-list { list-style: none; padding: 0; margin: 0; }
+    .public-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 14px;
+    }
+    .public-list li:last-child { border-bottom: none; padding-bottom: 0; }
+    .public-list a { color: #1e3a8a; font-weight: bold; text-decoration: none; white-space: nowrap; }
+    .public-note { margin: 10px 0 0 0; font-size: 12.5px; color: #64748b; line-height: 1.45; }
+
     @media (max-width: 700px) {
       body { padding: 6px; }
       .top-banner { padding: 10px 14px !important; margin-bottom: 10px !important; }
@@ -58,47 +71,64 @@
       .g-recaptcha { transform: scale(0.82); transform-origin: center; }
     }
   </style>
-
-  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 </head>
-
 <body>
   <div class="top-banner" style="max-width:1160px; margin:0 auto 14px auto; background:#1e3a8a; color:#fff; padding:12px 18px; border-radius:8px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
     <div>
       <strong style="font-size:15px; letter-spacing:0.5px;">EDIFÍCIO MOLARES VIII e IX</strong>
-      <span style="font-size:11.5px; color:#bfdbfe; display:block;">Portal Privado de Consulta do Condómino</span>
+      <span style="font-size:11.5px; color:#bfdbfe; display:block;">Portal do Condómino</span>
     </div>
-    <span class="badge-otp" style="background:#2563eb; padding:4px 10px; border-radius:12px; font-size:11px; font-weight:bold; white-space:nowrap;">Acesso Seguro OTP</span>
-    <a class="link-fullscreen" href="https://molaresviiiix.github.io/index.html" target="_blank" rel="noopener noreferrer">Ecrã inteiro ↗</a>
+    <span style="background:#2563eb; padding:4px 10px; border-radius:12px; font-size:11px; font-weight:bold; white-space:nowrap;">Acesso Seguro OTP</span>
   </div>
 
-
-  <!-- 1. ECRÃ DE LOGIN (CÓDIGO ENVIADO POR EMAIL) -->
-  <div id="ecra-login" class="card login-box">
-    <h3>Acesso à Área Reservada</h3>
-    <p style="font-size:13.5px; color:#64748b; margin-bottom:10px;">Introduza a sua fração e o seu email para receber um código de acesso e consultar a sua conta corrente, recibos, atas e regulamento.</p>
-
-    <div id="passo-1-fracao">
-      <label>Fração (ex: A, B, C...) *</label>
-      <input type="text" id="inp-login-fracao" maxlength="3" placeholder="Ex: C" style="text-transform:uppercase;">
-      <label>Email Registado na Administração *</label>
-      <input type="email" id="inp-login-email" placeholder="o.seu.email@exemplo.pt">
-      <div class="g-recaptcha" data-sitekey="6Ld8PUIuAAAAAM70E7Ugr7kpHqVBZf3LFeTDFhht" style="margin: 12px 0; display:flex; justify-content:center;"></div>
-      <button class="btn-primary" id="btn-pedir" onclick="pedirCodigo()">Receber Código no Email</button>
-    </div>
-
-    <div id="passo-2-codigo" style="display:none;">
-      <p style="font-size:12px; color:#1e3a8a; background:#eff6ff; padding:9px; border-radius:6px; margin-bottom:12px;">
-        Código enviado para <b id="email-mascarado"></b> (válido 10 min).
+  <div id="ecra-login">
+    <div class="card login-box">
+      <h3>Acesso à Área da Fração</h3>
+      <p style="font-size:13.5px; color:#475569; margin:0 0 12px 0;">
+        Introduza a sua fração e o email registado na Administração para receber um código temporário.
       </p>
-      <label>Código de Verificação (6 dígitos)</label>
-      <input type="text" id="inp-codigo-otp" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="6" placeholder="000000" style="text-align:center; font-size:18px; letter-spacing:5px; font-weight:bold;">
-      <button class="btn-green" id="btn-validar" onclick="validarCodigo()">Entrar na Minha Área</button>
-      <button class="btn-sm" style="width:100%; margin-top:8px;" onclick="voltarPasso1()">Escolher outra fração</button>
+
+      <div id="passo-1-fracao">
+        <label for="inp-login-fracao">Fração</label>
+        <input type="text" id="inp-login-fracao" placeholder="Ex: A, B, C" autocomplete="off">
+
+        <label for="inp-login-email">Email Registado na Administração</label>
+        <input type="email" id="inp-login-email" placeholder="nome@exemplo.pt" autocomplete="email">
+
+        <div class="g-recaptcha" data-sitekey="6Ld8PUIuAAAAAM70E7Ugr7kpHqVBZf3LFeTDFhht" style="display:flex; justify-content:center; margin:10px 0;"></div>
+
+        <button id="btn-pedir" class="btn-primary" onclick="pedirCodigo()">Receber Código no Email</button>
+      </div>
+
+      <div id="passo-2-codigo" style="display:none;">
+        <p style="font-size:13.5px; color:#475569; margin:0 0 10px 0;">
+          Enviámos um código de 6 dígitos para <strong id="email-mascarado"></strong>.
+        </p>
+
+        <label for="inp-codigo-otp">Código de Verificação (6 dígitos)</label>
+        <input type="text" id="inp-codigo-otp" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="6" placeholder="000000" style="text-align:center; font-size:18px; letter-spacing:5px; font-weight:bold;">
+
+        <button id="btn-validar" class="btn-green" onclick="validarCodigo()">Entrar na Minha Área</button>
+        <button type="button" class="btn-sm" style="margin-top:10px; width:100%;" onclick="voltarPasso1()">Voltar</button>
+      </div>
+
+      <div id="msg-login" style="color:#dc2626; font-size:13.5px; font-weight:bold; margin-top:10px; min-height:18px;"></div>
     </div>
 
-    <div id="msg-login" style="margin-top:10px; font-size:12px; color:#dc2626; font-weight:bold;"></div>
+    <div class="card public-box">
+      <h3>Informações úteis</h3>
+      <ul class="public-list">
+        <li><span>Emergência nacional</span><a href="tel:112">112</a></li>
+        <li><span>Elevadores (24h)</span><a href="tel:+351000000000">Definir número</a></li>
+        <li><span>Água / rotura na via</span><a href="tel:+351000000000">Definir número</a></li>
+      </ul>
+      <p class="public-note">
+        Arranque em janeiro de 2027. O código de 6 dígitos aparece também no assunto do email.
+        Avarias não urgentes devem ser registadas depois de entrar.
+      </p>
+    </div>
   </div>
+
     <!-- 2. ÁREA PRIVADA DO CONDÓMINO -->
   <div id="ecra-area-cliente" style="display:none; max-width:1160px; margin:0 auto;">
 
@@ -235,12 +265,8 @@
         </table>
       </div>
     </div>
-
-    <footer>
-      <b>Aviso de Privacidade e Proteção de Dados (RGPD) — Edifício Molares VIII e IX (NIPC 501905009)</b><br>
-      Os dados pessoais apresentados neste portal destinam-se exclusivamente à gestão administrativa, contabilística e operacional do condomínio, emissão de recibos e envio de convocatórias e atas (artigo 1436.º do Código Civil e alínea c) do n.º 1 do artigo 6.º do RGPD). O acesso à informação individual de cada fração é restrito ao respetivo titular mediante autenticação por código temporário enviado para o email registado junto da Administração.
-    </footer>
   </div>
+
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyWPzj7ZcUmpH-Zpibwd02y0G2Uq1BC2UOmFyiaA-mkvK5icXS3TSdjkmJP069nfhVSeQ/exec';
     let fracaoAtual = '';
@@ -304,7 +330,7 @@
     }
 
     async function validarCodigo() {
-      const cod = document.getElementById('inp-codigo-otp').value.trim();
+      const cod = document.getElementById('inp-codigo-otp').value.replace(/\D/g, '').slice(0, 6);
       const msgEl = document.getElementById('msg-login');
       if (cod.length !== 6) { msgEl.innerText = 'Introduza o código de 6 dígitos.'; return; }
 
@@ -399,7 +425,9 @@
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
       } catch (err) {
+
         if (btn) { btn.disabled = false; btn.innerText = txtOrig; }
         alert('Erro ao descarregar PDF: ' + err.message);
       }
@@ -473,23 +501,6 @@
       }
     }
   </script>
-   <script>
-    if (window.self !== window.top) {
-      const styleIframe = document.createElement('style');
-      styleIframe.innerHTML = `
-        body, input, select, p { font-size: 16px !important; }
-        h3 { font-size: 19px !important; }
-        label { font-size: 14px !important; }
-        footer { font-size: 12px !important; }
-        .g-recaptcha { transform: scale(0.82) !important; transform-origin: center !important; }
-        #btn-pedir, #btn-validar { position: relative; z-index: 20; touch-action: manipulation; }
-        .badge-otp { display: none !important; }
-        .link-fullscreen { display: inline-block !important; font-size: 12px !important; }
-      `;
-      document.head.appendChild(styleIframe);
-    }
-  </script>
-
 </body>
 
 </html>
