@@ -136,7 +136,7 @@
             <span class="txt-mobile">Editar</span>
           </button>
         </div>
-        <div id="box-cadastro" style="font-size:12.5px; line-height:1.75;"></div>
+        <div id="box-cadastro" style="font-size:13.5px; line-height:1.75;"></div>
 
         <!-- Formulário oculto para editar Email e Telefone -->
         <div id="form-editar-contactos" style="display:none; margin-top:10px; padding-top:10px; border-top:1px solid #e2e8f0;">
@@ -358,8 +358,8 @@
         if (q.estado === 'Pendente') divida += val;
         const bCls = q.estado === 'Pago' ? 'badge-green' : (q.estado.startsWith('Isento') ? 'badge-blue' : 'badge-red');
         const recHtml = (q.estado === 'Pago' && q.linkPdf)
-          ? `<button class="btn-sm" onclick="baixarPdfClienteSeguro('${q.linkPdf}', this)">PDF</button>`
-          : '-';
+        ? `<button class="btn-sm btn-pdf" onclick="baixarPdfClienteSeguro('${q.linkPdf}', this)">PDF</button>`
+        : '-';
         return `<tr><td>${q.mes}/${q.ano}</td><td>${val.toFixed(2)} €</td><td><span class="badge ${bCls}">${q.estado}</span></td><td>${q.dataPag}</td><td>${recHtml}</td></tr>`;
       }).join('') || '<tr><td colspan="5">Sem quotas registadas.</td></tr>';
 
@@ -477,7 +477,7 @@
     if (window.self !== window.top) {
       const styleIframe = document.createElement('style');
       styleIframe.innerHTML = `
-        body, input, select, button, p, td, th, div { font-size: 16px !important; }
+        body, input, select, button, p { font-size: 16px !important; }
         h3 { font-size: 19px !important; }
         label { font-size: 14px !important; }
         footer { font-size: 12px !important; }
