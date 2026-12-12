@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edifício Molares VIII e IX — Portal do Condómino</title>
+ <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+  <style>
+    :root {
+      --bg: #f3f4f6;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --bar-bg: #e2e8f0;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #2d3748;
+      --muted: #718096;
+      --subtle: #718096;
+      --accent: #1e3a8a;
+      --card-shadow: none;
+    }
+
+    body.dark {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #0f172a;
+      --bar-bg: #0f172a;
+      --border: #334155;
+      --border-strong: #475569;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --subtle: #94a3b8;
+      --accent: #93c5fd;
+      --card-shadow: none;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { max-width: 100%; overflow-x: clip; }
+    body { font-family: Arial, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 12px; font-size: 15px; }
+    .card { background: var(--surface); border-radius: 10px; padding: 18px; box-shadow: var(--card-shadow); margin-bottom: 12px; border: 1px solid var(--border); width: 100%; max-width: 100%; overflow: hidden; }
+    .login-box { max-width: none; width: 100%; margin: 0 0 12px 0; text-align: center; }
+    h3 { color: var(--accent); margin: 0 0 10px 0; font-size: 18px; }
+    label { display: block; text-align: left; font-size: 14px; font-weight: bold; color: var(--muted); margin-bottom: 4px; }
+    select, input { width: 100%; max-width: 100%; padding: 11px 12px; border: 1px solid var(--border-strong); border-radius: 6px; font-size: 16px; margin-bottom: 11px; background: var(--surface); color: var(--text); }
+    .btn-primary, .btn-green { color: #fff; border: none; padding: 13px; border-radius: 6px; font-weight: bold; cursor: pointer; width: 100%; font-size: 16px; }
+    .btn-primary { background: #1e3a8a; }
+    .btn-green { background: #15803d; }
+    .btn-sm { background: var(--surface); color: var(--accent); border: 1px solid var(--border-strong); padding: 8px 12px; border-radius: 6px; font-size: 13.5px; font-weight: bold; cursor: pointer; text-decoration: none; display: inline-block; white-space: nowrap; }
+    .btn-pdf::before { content: "↓ "; font-weight: bold; }
+    .txt-mobile { display: none; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; width: 100%; word-break: break-word; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 9px 7px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: var(--surface-alt); color: var(--muted); }
+    .badge { padding: 3px 8px; border-radius: 10px; font-size: 12px; font-weight: bold; white-space: nowrap; }
+    .badge-green { background: #dcfce7; color: #166534; }
+    .badge-red { background: #fee2e2; color: #991b1b; }
+    .badge-blue { background: #dbeafe; color: #1e40af; }
+    footer { margin-top: 14px; padding-top: 10px; font-size: 11.5px; color: var(--subtle); line-height: 1.45; border-top: 1px solid var(--border-strong); word-break: break-word; }
+    .banner-logo { height: 38px; width: auto; max-width: 100%; flex-shrink: 0; display: block; }
+    .banner-actions { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .banner-logo-wrap { position: relative; display: inline-flex; align-items: center; flex-shrink: 0; }
+    .banner-gorro {
+      display: none;
+      position: absolute;
+      top: -5px;
+      left: 15px;
+      width: 22px;
+      height: 15px;
+      transform: rotate(10deg);
+      pointer-events: none;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+    }
+    body.epoca-natal .banner-gorro { display: block; }
+    .btn-tema {
+      background: rgba(255, 255, 255, 0.14);
+      color: inherit;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .btn-tema:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
+    .btn-tema:focus:not(:focus-visible) { outline: none; }
+
+    body.dark .login-box > p,
+    body.dark #passo-2-codigo p { color: var(--text) !important; }
+    body.dark #passo-2-codigo strong { color: #fff !important; }
+    body.dark .top-banner { background: #172554 !important; }
+    body.dark select, body.dark input, body.dark .btn-sm { background: var(--surface-alt); }
+    body.dark .badge-green { background: #14532d; color: #bbf7d0; }
+    body.dark .badge-red { background: #7f1d1d; color: #fecaca; }
+    body.dark .badge-blue { background: #1e3a8a; color: #bfdbfe; }
+
+    body.dark .card[style*="background:#eff6ff"] {
+      background: #172554 !important;
+      border-color: #1e40af !important;
+    }
+    body.dark .card[style*="background:#eff6ff"] > div[style*="background:#fff"] {
+      background: var(--surface-alt) !important;
+      border-color: var(--border) !important;
+      color: var(--text) !important;
+    }
+
+    body.dark .kpi [style*="color:#15803d"],
+    body.dark .kpi [style*="color: #15803d"],
+    body.dark .kpi [style*="color:#166534"],
+    body.dark .kpi [style*="color: #166534"] { color: #4ade80 !important; }
+
+    .public-box { max-width: none; width: 100%; margin: 0 0 12px 0; text-align: left; }
+    .public-list { list-style: none; padding: 0; margin: 0; }
+    .public-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    #passo-1-fracao,
+    #passo-2-codigo,
+    .login-box > p {
+      max-width: 440px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .public-list li:last-child { border-bottom: none; padding-bottom: 0; }
+    .public-list a { color: var(--accent); font-weight: bold; text-decoration: none; white-space: nowrap; }
+    .public-note { margin: 10px 0 0 0; font-size: 12.5px; color: var(--subtle); line-height: 1.45; }
+
+    .footer-wrap { max-width: 1160px; margin: 14px auto 0 auto; }
+    .footer-contacts {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px 10px 0 0;
+      padding: 18px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 24px;
+    }
+    .footer-item { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
+    .footer-ico { width: 20px; height: 20px; color: var(--accent); flex-shrink: 0; margin-top: 2px; }
+    .footer-label {
+      font-size: 11.5px;
+      font-weight: bold;
+      letter-spacing: 0.4px;
+      color: var(--text);
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+    .footer-val { font-size: 13.5px; color: var(--muted); line-height: 1.45; word-break: break-word; }
+    .footer-val a { color: var(--accent); font-weight: bold; text-decoration: none; }
+    .footer-bar {
+      margin: 0;
+      padding: 12px 16px;
+      background: var(--bar-bg);
+      border: 1px solid var(--border-strong);
+      border-top: none;
+      border-radius: 0 0 10px 10px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .piquete-nome { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .piquete-ico { width: 17px; height: 17px; color: var(--accent); flex-shrink: 0; }
+
+    .site-card {
+      max-width: 1160px;
+      width: 100%;
+      min-height: calc(100vh - 24px);
+      margin: 0 auto;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      box-shadow: none;
+    }
+
+    @media (min-width: 701px) {
+      .top-banner {
+        position: sticky;
+        top: 12px;
+        z-index: 100;
+      }
+    }
+
+    .site-card .top-banner,
+    .site-card #ecra-area-cliente,
+    .site-card .footer-wrap {
+      max-width: none !important;
+      width: 100%;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+    }
+    .site-card .footer-wrap { margin-top: auto !important; padding-top: 14px; }
+    .piquete-tels { text-align: right; flex-shrink: 0; }
+
+    .home-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 12px;
+      align-items: start;
+    }
+    .home-grid .card { margin-bottom: 0; }
+    .login-accent { border-top: 3px solid #1e3a8a; }
+    body.dark .login-accent { border-top-color: #3b82f6; }
+
+    .login-pills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0 0 14px 0;
+    }
+    .login-pill {
+      font-size: 11.5px;
+      font-weight: bold;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .public-hint { margin: 0 0 10px 0; font-size: 13px; color: var(--muted); line-height: 1.4; }
+    .side-stack { display: flex; flex-direction: column; gap: 12px; }
+    .info-steps { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 9px; }
+    .info-steps li { display: flex; align-items: flex-start; gap: 9px; font-size: 13.5px; color: var(--muted); line-height: 1.4; }
+    .info-steps strong { color: var(--text); }
+    .step-num {
+      width: 21px;
+      height: 21px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      color: var(--accent);
+      font-size: 11.5px;
+      font-weight: bold;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .info-note {
+      margin: 11px 0 0 0;
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--subtle);
+      line-height: 1.4;
+    }
+
+    @media (max-width: 700px) {
+      body { padding: 6px; }
+      .home-grid { grid-template-columns: 1fr; gap: 10px; }
+      .banner-logo { height: 30px; }
+      .banner-gorro { top: -4px; left: 11px; width: 18px; height: 12px; }
+      .btn-tema { width: 30px; height: 30px; }
+      .banner-sub { display: none !important; }
+      .banner-otp { font-size: 10.5px !important; padding: 3px 8px !important; }
+      .top-banner { padding: 10px 14px !important; margin-bottom: 10px !important; }
+      .top-banner strong { font-size: 15px !important; }
+      .top-banner span { font-size: 11.5px !important; }
+      .login-box { margin: 0 0 10px 0; padding: 14px 12px; }
+      .login-box p { font-size: 13px !important; margin-bottom: 10px !important; line-height: 1.4; }
+      .login-box input { padding: 9px 10px; margin-bottom: 9px; font-size: 15px; }
+      .g-recaptcha { margin: 8px 0 !important; transform: scale(0.92); transform-origin: center; }
+      .grid-2 { grid-template-columns: 1fr; gap: 10px; }
+      .grid-3 { grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+      .grid-3 .kpi:last-child { grid-column: span 2; }
+      .kpi { padding: 10px 12px; }
+      .card { padding: 12px 10px; margin-bottom: 10px; }
+      h3 { font-size: 15.5px; margin-bottom: 8px; }
+      table { font-size: 13px; }
+      th, td { padding: 7px 5px; }
+      .btn-sm { padding: 6px 10px; font-size: 12.5px; }
+      .txt-desktop { display: none; }
+      .txt-mobile { display: inline; }
+      .footer-contacts { grid-template-columns: 1fr; gap: 14px; padding: 14px 12px; }
+      .footer-bar { padding: 10px 12px; font-size: 11.5px; }
+      .site-card { min-height: calc(100vh - 12px); }
+      .piquete-tels { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+      .tel-sep { display: none; }
+    }
+
+    @media (max-width: 420px) { .banner-otp { display: none !important; } }
+    @media (max-width: 360px) { .g-recaptcha { transform: scale(0.82); transform-origin: center; } }
+
+    @media print {
+      body.dark, body.dark * { background: #fff !important; color: #000 !important; border-color: #cbd5e1 !important; box-shadow: none !important; }
+      .btn-tema { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<script>
+  const TEMA_KEY = 'molares_portal_tema';
+
+  const ICO_SOL = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+  const ICO_LUA = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+
+  function aplicarTema(escuro) {
+    document.body.classList.toggle('dark', escuro);
+    const btn = document.getElementById('btn-tema');
+    if (!btn) return;
+    btn.innerHTML = escuro ? ICO_SOL : ICO_LUA;
+    btn.setAttribute('aria-label', escuro ? 'Mudar para modo claro' : 'Mudar para modo escuro');
+    btn.title = escuro ? 'Modo claro' : 'Modo escuro';
+  }
+
+  function alternarTema() {
+    const escuro = !document.body.classList.contains('dark');
+    try { localStorage.setItem(TEMA_KEY, escuro ? 'dark' : 'light'); } catch (e) {}
+    aplicarTema(escuro);
+  }
+
+  try {
+    const guardado = localStorage.getItem(TEMA_KEY);
+    const pref = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (guardado ? guardado === 'dark' : pref) document.body.classList.add('dark');
+    const hoje = new Date();
+    if (hoje.getMonth() === 11 || (hoje.getMonth() === 0 && hoje.getDate() <= 6)) {
+      document.body.classList.add('epoca-natal');
+    }
+  } catch (e) {}
+
+  document.addEventListener('DOMContentLoaded', () => {
+    aplicarTema(document.body.classList.contains('dark'));
+  });
+</script>
+
+  <div class="site-card">
+
+  <div class="top-banner" style="max-width:1160px; margin:0 auto 14px auto; background:#1e3a8a; color:#fff; padding:12px 16px; border-radius:8px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
+    <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+      <span class="banner-logo-wrap">
+        <img src="./logo.png" alt="Edifício Molares VIII e IX" class="banner-logo">
+        <svg class="banner-gorro" viewBox="0 0 40 28" aria-hidden="true">
+          <path d="M5 21 C10 6, 26 4, 35 13 L28 21 Z" fill="#dc2626"/>
+          <rect x="3" y="19" width="27" height="5.5" rx="2.75" fill="#fff"/>
+          <circle cx="35.5" cy="14" r="3.5" fill="#fff"/>
+        </svg>
+      </span>
+      <span class="banner-sub" style="font-size:12.5px; color:#bfdbfe; border-left:1px solid rgba(255,255,255,0.25); padding-left:10px;">Portal do Condómino</span>
+    </div>
+    <div class="banner-actions">
+      <span class="banner-otp" style="background:#2563eb; padding:4px 10px; border-radius:12px; font-size:11px; font-weight:bold; white-space:nowrap;">Acesso Seguro OTP</span>
+      <button id="btn-tema" type="button" class="btn-tema" onclick="alternarTema()" aria-label="Alternar tema" title="Alternar tema"></button>
+    </div>
+  </div>
+
+  <div id="ecra-login">
+    <div class="home-grid">
+      <div class="card login-box login-accent">
+        <h3>Área do Condómino</h3>
+        <p style="font-size:13.5px; color:#475569; margin-top:0; margin-bottom:10px;">
+          Edifício Molares VIII e IX — acesso por código temporário enviado para o email registado.
+        </p>
+
+        <div class="login-pills" aria-hidden="true">
+          <span class="login-pill">Quotas</span>
+          <span class="login-pill">Recibos PDF</span>
+          <span class="login-pill">Atas</span>
+          <span class="login-pill">Ocorrências</span>
+        </div>
+
+        <div id="passo-1-fracao">
+          <label for="inp-login-fracao">Fração</label>
+          <input type="text" id="inp-login-fracao" placeholder="Ex: A, B, C" autocomplete="off">
+
+          <label for="inp-login-email">Email Registado na Administração</label>
+          <input type="email" id="inp-login-email" placeholder="nome@exemplo.pt" autocomplete="email">
+
+          <div class="g-recaptcha" data-sitekey="6Ld8PUIuAAAAAM70E7Ugr7kpHqVBZf3LFeTDFhht" style="display:flex; justify-content:center; margin:10px 0;"></div>
+
+          <button id="btn-pedir" class="btn-primary" onclick="pedirCodigo()">Receber Código no Email</button>
+        </div>
+
+        <div id="passo-2-codigo" style="display:none;">
+          <p style="font-size:13.5px; color:#475569; margin:0 0 10px 0;">
+            Enviámos um código de 6 dígitos para <strong id="email-mascarado"></strong> (também no assunto do email).
+          </p>
+
+          <label for="inp-codigo-otp">Código de Verificação (6 dígitos)</label>
+          <input type="text" id="inp-codigo-otp" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="6" placeholder="000000" style="text-align:center; font-size:18px; letter-spacing:5px; font-weight:bold;">
+
+          <button id="btn-validar" class="btn-green" onclick="validarCodigo()">Entrar na Minha Área</button>
+          <button type="button" class="btn-sm" style="margin-top:10px; width:100%;" onclick="voltarPasso1()">Voltar</button>
+        </div>
+
+        <div id="msg-login" style="color:#dc2626; font-size:13.5px; font-weight:bold; margin-top:10px; min-height:18px;"></div>
+      </div>
+
+      <div class="side-stack">
+        <div class="card public-box">
+          <h3>Piquetes e Emergências</h3>
+          <p class="public-hint">Contactos diretos sem necessidade de iniciar sessão.</p>
+          <ul class="public-list">
+            <li>
+              <span class="piquete-nome">
+                <svg class="piquete-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm5 4-3.5 4h7L12 6zm0 12 3.5-4h-7L12 18z"/>
+                </svg>
+                Elevadores (Orona 24h)
+              </span>
+              <span class="piquete-tels"><a href="tel:220906900">220 906 900</a><span class="tel-sep"> / </span><a href="tel:808200747">808 200 747</a></span>
+            </li>
+            <li>
+              <span class="piquete-nome">
+                <svg class="piquete-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/>
+                </svg>
+                Eletricidade (E-Redes 24h)
+              </span>
+              <a href="tel:800506506">800 506 506</a>
+            </li>
+            <li>
+              <span class="piquete-nome">
+                <svg class="piquete-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2.69S6 9.5 6 14a6 6 0 0 0 12 0c0-4.5-6-11.31-6-11.31z"/>
+                </svg>
+                Águas (Veolia Valongo)
+              </span>
+              <a href="tel:224219040">224 219 040</a>
+            </li>
+            <li>
+              <span class="piquete-nome">
+                <svg class="piquete-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M13.5 2s.5 2.5-1.5 4.5S9 9.5 9 12a3 3 0 0 0 6 0c0-1.2-.5-2.2-1.2-3 .9.4 3.2 1.8 3.2 5a5 5 0 0 1-10 0c0-4.2 3.4-7.4 6.5-12z"/>
+                </svg>
+                Bombeiros Vol. Ermesinde
+              </span>
+              <a href="tel:229774370">229 774 370</a>
+            </li>
+            <li>
+              <span class="piquete-nome">
+                <svg class="piquete-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7V3z"/>
+                </svg>
+                Emergência nacional
+              </span>
+              <a href="tel:112">112</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card public-box">
+          <h3>Como entrar e o que encontra</h3>
+          <ul class="info-steps">
+            <li><span class="step-num">1</span><span>Indique a <strong>fração</strong> (ex: A, B, C) e o <strong>email</strong> registado.</span></li>
+            <li><span class="step-num">2</span><span>Valide o código de <strong>6 dígitos</strong> — sem palavra-passe para decorar.</span></li>
+            <li><span class="step-num">3</span><span>Consulte <strong>quotas, recibos PDF, atas, IBAN</strong> e registe avarias nas partes comuns.</span></li>
+          </ul>
+          <p class="info-note">Email desatualizado ou até 3 pedidos em 30 min? Fale com a Administração no rodapé.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="ecra-area-cliente" style="display:none; max-width:1160px; margin:0 auto;">
+
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+      <strong id="lbl-fracao-topo" style="color:#1e3a8a; font-size:15px;"></strong>
+      <button class="btn-sm" onclick="terminarSessao()">
+        <span class="txt-desktop">Terminar Sessão</span>
+        <span class="txt-mobile">Sair</span>
+      </button>
+    </div>
+
+    <div class="grid-3">
+      <div class="kpi">
+        <div style="font-size:11.5px; color:#64748b;">Valor em Dívida</div>
+        <div id="cli-divida" style="font-size:19px; font-weight:bold; margin-top:4px;">0,00 €</div>
+      </div>
+      <div class="kpi">
+        <div style="font-size:11.5px; color:#64748b;">Quota Mensal + F. Reserva</div>
+        <div id="cli-quota-mensal" style="font-size:19px; font-weight:bold; color:#1e3a8a; margin-top:4px;">0,00 €</div>
+        <div id="cli-perm" style="font-size:11px; color:#64748b;"></div>
+      </div>
+      <div class="kpi">
+        <div style="font-size:11.5px; color:#64748b;">IBAN Condomínio</div>
+        <div id="cli-iban" style="font-size:12px; font-weight:bold; margin-top:6px; word-break:break-all;">-</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+          <h3 style="margin:0; font-size:14.5px;">Os Meus Dados Cadastrais</h3>
+          <button class="btn-sm" onclick="toggleFormContactos()">
+            <span class="txt-desktop">Editar Telefone</span>
+            <span class="txt-mobile">Editar</span>
+          </button>
+        </div>
+        <div id="box-cadastro" style="font-size:13.5px; line-height:1.75;"></div>
+
+        <div id="form-editar-contactos" style="display:none; margin-top:10px; padding-top:10px; border-top:1px solid #e2e8f0;">
+          <label for="inp-novo-tel">Novo Telefone *</label>
+          <input type="text" id="inp-novo-tel" style="padding:7px; font-size:12.5px; margin-bottom:8px;">
+          <p style="font-size:12px; color:#64748b; margin:0 0 10px 0;">
+            Para alterar o email de acesso, contacte a Administração.
+          </p>
+          <div style="display:flex; gap:6px;">
+            <button class="btn-green" id="btn-guardar-contactos" style="padding:7px; font-size:12.5px;" onclick="guardarContactosCliente()">Guardar Telefone</button>
+            <button class="btn-sm" onclick="toggleFormContactos()">Cancelar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="background:#eff6ff; border-color:#bfdbfe;">
+        <h3 style="font-size:14.5px;">Arquivo Oficial do Prédio</h3>
+        <div style="background:#fff; border:1px solid #cbd5e1; border-radius:6px; padding:9px; margin-bottom:9px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <b style="font-size:12px;">Regulamento Geral</b>
+          <button id="cli-link-reg" class="btn-sm btn-pdf" style="display:none;" onclick="baixarPdfClienteSeguro(this.dataset.url, this)">PDF</button>
+        </div>
+        <div style="background:#fff; border:1px solid #cbd5e1; border-radius:6px; padding:9px; margin-bottom:9px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <b style="font-size:12px;">Comprovativo IBAN</b>
+          <button id="cli-link-iban" class="btn-sm btn-pdf" style="display:none;" onclick="baixarPdfClienteSeguro(this.dataset.url, this)">PDF</button>
+        </div>
+        <div style="background:#fff; border:1px solid #cbd5e1; border-radius:6px; padding:9px;">
+          <b style="font-size:12px; display:block; margin-bottom:6px;">Atas das Assembleias</b>
+          <div style="display:flex; gap:6px;">
+            <select id="cli-sel-atas" style="margin:0; padding:6px; font-size:12px; min-width:0; flex:1;"></select>
+            <button class="btn-sm btn-pdf" onclick="abrirAta(this)">PDF</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="font-size:14.5px;">As Minhas Quotas e Recibos PDF</h3>
+      <div style="overflow-x:auto; max-height:220px; overflow-y:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Período</th>
+              <th>Valor</th>
+              <th>Estado</th>
+              <th>Data Pag.</th>
+              <th>Recibo</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-cli-quotas"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+        <h3 style="margin:0; font-size:14.5px;">Manutenções e Ocorrências no Edifício</h3>
+        <button class="btn-primary" style="width:auto; padding:6px 12px; font-size:12px; white-space:nowrap;" onclick="toggleFormAvaria()">
+          <span class="txt-desktop">+ Comunicar Avaria</span>
+          <span class="txt-mobile">+ Avaria</span>
+        </button>
+      </div>
+
+      <div id="form-reportar-avaria" style="display:none; background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px; padding:12px; margin-bottom:12px;">
+        <label>Local da Ocorrência *</label>
+        <select id="sel-avaria-local" style="padding:7px; font-size:12.5px; margin-bottom:8px;">
+          <option value="Elevador Ed. Molares VIII">Elevador Ed. Molares VIII</option>
+          <option value="Elevador Ed. Molares IX">Elevador Ed. Molares IX</option>
+          <option value="Garagem / Portão Automático">Garagem / Portão Automático</option>
+          <option value="Hall de Entrada / Escadas">Hall de Entrada / Escadas</option>
+          <option value="Iluminação Partes Comuns">Iluminação Partes Comuns</option>
+          <option value="Cobertura / Fachada / Infiltração">Cobertura / Fachada / Infiltração</option>
+          <option value="Outro Local Comum">Outro Local Comum</option>
+        </select>
+        <label>Descrição do Problema *</label>
+        <input type="text" id="inp-avaria-desc" placeholder="Ex: Lâmpada fundida no patamar do 2.º andar..." style="padding:7px; font-size:12.5px; margin-bottom:10px;">
+        <div style="display:flex; gap:6px;">
+          <button class="btn-green" id="btn-enviar-avaria" style="width:auto; padding:7px 14px; font-size:12.5px;" onclick="enviarAvariaCliente()">Registar e Notificar Administração</button>
+          <button class="btn-sm" onclick="toggleFormAvaria()">Cancelar</button>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Local</th>
+              <th>Trabalho / Ocorrência</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-cli-obras"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-wrap">
+    <div class="footer-contacts">
+      <div class="footer-item">
+        <svg class="footer-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/>
+        </svg>
+        <div>
+          <div class="footer-label">Morada</div>
+          <div class="footer-val">
+            Rua Monsenhor Miguel Sampaio, 91, 117 e 126<br>
+            4445-290 Ermesinde<br>
+            Portugal
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-item">
+        <svg class="footer-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+        </svg>
+        <div>
+          <div class="footer-label">E-mail</div>
+          <div class="footer-val">
+            <a href="mailto:molaresviii.ix@gmail.com">molaresviii.ix@gmail.com</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer-bar">
+      Condomínio Edifício Molares VIII e IX • NIPC 501 905 009
+    </footer>
+  </div>
+  </div>
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbyWPzj7ZcUmpH-Zpibwd02y0G2Uq1BC2UOmFyiaA-mkvK5icXS3TSdjkmJP069nfhVSeQ/ex
+    let fracaoAtual = '';
+    let sessaoToken = '';
+    let dadosClienteAtual = null;
+
+    async function chamarApi(dados) {
+      const resp = await fetch(API_URL, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(dados)
+      });
+      return await resp.json();
+    }
+
+    async function pedirCodigo() {
+      const frc = document.getElementById('inp-login-fracao').value.trim().toUpperCase();
+      const eml = document.getElementById('inp-login-email').value.trim();
+      const msgEl = document.getElementById('msg-login');
+
+      if (!frc || !eml) {
+        msgEl.innerText = 'Preencha a sua fração e o seu email.';
+        return;
+      }
+
+      const token = (typeof grecaptcha !== 'undefined') ? grecaptcha.getResponse() : '';
+      if (!token) {
+        msgEl.innerText = 'Por favor, confirme a caixa "Não sou um robô".';
+        return;
+      }
+
+      const btn = document.getElementById('btn-pedir');
+      btn.disabled = true;
+      btn.innerText = 'A enviar código...';
+      msgEl.innerText = '';
+
+      try {
+        const res = await chamarApi({ acao: 'pedirOtp', fracao: frc, email: eml, token: token });
+        btn.disabled = false;
+        btn.innerText = 'Receber Código no Email';
+        grecaptcha.reset();
+        if (res.erro) {
+          msgEl.innerText = res.erro;
+          return;
+        }
+        fracaoAtual = frc;
+        document.getElementById('email-mascarado').innerText = eml;
+        document.getElementById('passo-1-fracao').style.display = 'none';
+        document.getElementById('passo-2-codigo').style.display = 'block';
+      } catch (err) {
+        btn.disabled = false;
+        btn.innerText = 'Receber Código no Email';
+        msgEl.innerText = 'Erro de ligação: ' + err.message;
+      }
+    }
+
+    function voltarPasso1() {
+      document.getElementById('passo-2-codigo').style.display = 'none';
+      document.getElementById('passo-1-fracao').style.display = 'block';
+      document.getElementById('msg-login').innerText = '';
+    }
+
+    async function validarCodigo() {
+      const cod = document.getElementById('inp-codigo-otp').value.replace(/\D/g, '').slice(0, 6);
+      const msgEl = document.getElementById('msg-login');
+      if (cod.length !== 6) { msgEl.innerText = 'Introduza o código de 6 dígitos.'; return; }
+
+      const btn = document.getElementById('btn-validar');
+      btn.disabled = true; btn.innerText = 'A validar...'; msgEl.innerText = '';
+
+      try {
+        const res = await chamarApi({ acao: 'validarOtp', fracao: fracaoAtual, codigo: cod });
+        btn.disabled = false; btn.innerText = 'Entrar na Minha Área';
+        if (!res) { msgEl.innerText = 'Erro: Resposta vazia do servidor.'; return; }
+        if (res.erro) { msgEl.innerText = res.erro; return; }
+        preencherAreaCliente(res);
+      } catch (err) {
+        btn.disabled = false; btn.innerText = 'Entrar na Minha Área';
+        msgEl.innerText = 'Erro técnico: ' + err.message;
+      }
+    }
+
+    function preencherAreaCliente(d) {
+      if (d.sessaoToken) sessaoToken = d.sessaoToken;
+      dadosClienteAtual = d;
+      document.getElementById('ecra-login').style.display = 'none';
+      document.getElementById('ecra-area-cliente').style.display = 'block';
+
+      const c = d.cadastro;
+      document.getElementById('lbl-fracao-topo').innerText = `Fração ${c.fracao} • ${c.bloco} (${c.apt})`;
+      document.getElementById('cli-quota-mensal').innerText = c.isento ? 'Isento (Admin)' : c.quotaMensal.toFixed(2) + ' €';
+      document.getElementById('cli-perm').innerText = `Permilagem: ${c.permilagem.toFixed(2)} ‰`;
+      document.getElementById('cli-iban').innerText = d.condo.iban || 'Consultar Administração';
+
+      document.getElementById('box-cadastro').innerHTML = `
+        <div><b>Proprietário:</b> ${c.nome}</div>
+        <div><b>NIF:</b> ${c.nif || '-'}</div>
+        <div><b>Email:</b> ${c.email || '-'}</div>
+        <div><b>Telefone:</b> ${c.telefone || '-'}</div>`;
+
+      const linkReg = document.getElementById('cli-link-reg');
+      if (d.regulamentoUrl) { linkReg.dataset.url = d.regulamentoUrl; linkReg.style.display = 'inline-block'; }
+      else { linkReg.style.display = 'none'; }
+
+      const linkIban = document.getElementById('cli-link-iban');
+      if (d.ibanDocUrl) { linkIban.dataset.url = d.ibanDocUrl; linkIban.style.display = 'inline-block'; }
+      else { linkIban.style.display = 'none'; }
+
+      const selAtas = document.getElementById('cli-sel-atas');
+      selAtas.innerHTML = d.atas.length
+        ? d.atas.map(a => `<option value="${a.url}">${a.titulo}</option>`).join('')
+        : '<option value="">Sem atas disponíveis</option>';
+
+      let divida = 0;
+      document.getElementById('tbody-cli-quotas').innerHTML = d.quotas.map(q => {
+        const val = parseFloat(String(q.valor).replace('€','').replace(',','.')) || 0;
+        if (q.estado === 'Pendente') divida += val;
+        const bCls = q.estado === 'Pago' ? 'badge-green' : (q.estado.startsWith('Isento') ? 'badge-blue' : 'badge-red');
+        const recHtml = (q.estado === 'Pago' && q.linkPdf)
+          ? `<button class="btn-sm btn-pdf" onclick="baixarPdfClienteSeguro('${q.linkPdf}', this)">PDF</button>`
+          : '-';
+        return `<tr><td>${q.mes}/${q.ano}</td><td>${val.toFixed(2)} €</td><td><span class="badge ${bCls}">${q.estado}</span></td><td>${q.dataPag}</td><td>${recHtml}</td></tr>`;
+      }).join('') || '<tr><td colspan="5">Sem quotas registadas.</td></tr>';
+
+      const elDiv = document.getElementById('cli-divida');
+      elDiv.innerText = divida.toFixed(2) + ' €';
+      elDiv.style.color = divida > 0 ? '#dc2626' : '#15803d';
+
+      document.getElementById('tbody-cli-obras').innerHTML = d.obras.map(o =>
+        `<tr><td>${o.data}</td><td>${o.local}</td><td>${o.desc}</td><td>${o.estado}</td></tr>`
+      ).join('') || '<tr><td colspan="4">Sem registos recentes.</td></tr>';
+    }
+    function abrirAta(btn) {
+      const url = document.getElementById('cli-sel-atas').value;
+      if (url) baixarPdfClienteSeguro(url, btn);
+    }
+
+    async function baixarPdfClienteSeguro(url, btn) {
+      if (!url) return;
+      const txtOrig = btn ? btn.innerText : '';
+      if (btn) { btn.disabled = true; btn.innerText = 'A abrir...'; }
+
+      try {
+        const res = await chamarApi({ acao: 'baixarPdf', sessaoToken: sessaoToken, url: url });
+        if (btn) { btn.disabled = false; btn.innerText = txtOrig; }
+        if (res.erro) { alert('Erro ao descarregar PDF: ' + res.erro); return; }
+
+        const byteChars = atob(res.base64);
+        const byteNums = new Array(byteChars.length);
+        for (let i = 0; i < byteChars.length; i++) byteNums[i] = byteChars.charCodeAt(i);
+        const blob = new Blob([new Uint8Array(byteNums)], { type: res.mimeType });
+        const blobUrl = URL.createObjectURL(blob);
+
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = res.fileName || 'Documento.pdf';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+      } catch (err) {
+        if (btn) { btn.disabled = false; btn.innerText = txtOrig; }
+        alert('Erro ao descarregar PDF: ' + err.message);
+      }
+    }
+
+    async function terminarSessao() {
+      const tokenSair = sessaoToken;
+      fracaoAtual = '';
+      sessaoToken = '';
+      dadosClienteAtual = null;
+      document.getElementById('inp-codigo-otp').value = '';
+      document.getElementById('ecra-area-cliente').style.display = 'none';
+      document.getElementById('ecra-login').style.display = 'block';
+      voltarPasso1();
+      if (tokenSair) {
+        try { await chamarApi({ acao: 'sair', sessaoToken: tokenSair }); } catch (_) {}
+      }
+    }
+
+    function toggleFormContactos() {
+      const box = document.getElementById('form-editar-contactos');
+      const abrir = box.style.display === 'none';
+      box.style.display = abrir ? 'block' : 'none';
+      if (abrir && dadosClienteAtual) {
+        document.getElementById('inp-novo-tel').value = dadosClienteAtual.cadastro.telefone || '';
+      }
+    }
+
+    async function guardarContactosCliente() {
+      const novoTel = document.getElementById('inp-novo-tel').value.trim();
+      if (!novoTel) return alert('Introduza um número de telefone válido.');
+      const btn = document.getElementById('btn-guardar-contactos');
+      btn.disabled = true; btn.innerText = 'A guardar...';
+
+      try {
+        const res = await chamarApi({ acao: 'atualizarContactos', sessaoToken: sessaoToken, tel: novoTel });
+        btn.disabled = false; btn.innerText = 'Guardar Telefone';
+        if (res.erro) return alert(res.erro);
+        dadosClienteAtual.cadastro.telefone = res.telefone;
+        preencherAreaCliente(dadosClienteAtual);
+        toggleFormContactos();
+        alert('Telefone atualizado com sucesso!');
+      } catch (err) {
+        btn.disabled = false; btn.innerText = 'Guardar Telefone';
+        alert('Erro ao guardar telefone.');
+      }
+    }
+
+    function toggleFormAvaria() {
+      const box = document.getElementById('form-reportar-avaria');
+      box.style.display = box.style.display === 'none' ? 'block' : 'none';
+    }
+
+    async function enviarAvariaCliente() {
+      const loc = document.getElementById('sel-avaria-local').value;
+      const desc = document.getElementById('inp-avaria-desc').value.trim();
+      if (!desc) return alert('Escreva uma breve descrição da avaria.');
+
+      const btn = document.getElementById('btn-enviar-avaria');
+      btn.disabled = true; btn.innerText = 'A enviar...';
+
+      try {
+        const res = await chamarApi({ acao: 'reportarAvaria', sessaoToken: sessaoToken, local: loc, desc: desc });
+        btn.disabled = false; btn.innerText = 'Registar e Notificar Administração';
+        if (res.erro) return alert(res.erro);
+        document.getElementById('inp-avaria-desc').value = '';
+        toggleFormAvaria();
+        dadosClienteAtual.obras.unshift(res.novaObra);
+        preencherAreaCliente(dadosClienteAtual);
+        alert('Avaria registada! A Administração foi notificada por email.');
+      } catch (err) {
+        btn.disabled = false; btn.innerText = 'Registar e Notificar Administração';
+        alert('Erro ao reportar avaria.');
+      }
+    }
+  </script>
+
+</body>
+</html>
