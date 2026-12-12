@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Edifício Molares VIII e IX — Portal do Condómino</title>
   <script src="https://www.google.com/recaptcha/api.js" async defer></script>
-<style>
     :root {
       --bg: #f1f5f9;
       --site-bg: #f8fafc;
@@ -63,67 +62,67 @@
     .badge-red { background: #fee2e2; color: #991b1b; }
     .badge-blue { background: #dbeafe; color: #1e40af; }
     footer { margin-top: 14px; padding-top: 10px; font-size: 11.5px; color: var(--subtle); line-height: 1.45; border-top: 1px solid var(--border-strong); word-break: break-word; }
-
     .banner-logo { height: 38px; width: auto; max-width: 100%; flex-shrink: 0; display: block; }
     .banner-actions { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .banner-logo-wrap { position: relative; display: inline-flex; align-items: center; flex-shrink: 0; }
-.banner-gorro {
-  display: none;
-  position: absolute;
-  top: -5px;
-  left: 17px;
-  width: 22px;
-  height: 15px;
-  transform: rotate(10deg);
-  pointer-events: none;
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
-}
- body.epoca-natal .banner-gorro { display: block; }
- .btn-tema {
-  background: rgba(255, 255, 255, 0.14);
-  color: inherit;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  width: 34px;
-  height: 34px;
-  padding: 0;
-  border-radius: 8px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-}
+    .banner-gorro {
+      display: none;
+      position: absolute;
+      top: -5px;
+      left: 15px;
+      width: 22px;
+      height: 15px;
+      transform: rotate(10deg);
+      pointer-events: none;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+    }
+    body.epoca-natal .banner-gorro { display: block; }
+    .btn-tema {
+      background: rgba(255, 255, 255, 0.14);
+      color: inherit;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .btn-tema:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
+    .btn-tema:focus:not(:focus-visible) { outline: none; }
 
-.btn-tema:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
-.btn-tema:focus:not(:focus-visible) { outline: none; }  
-
-  body.dark .login-box > p {
-  color: var(--text) !important;
-}
+    body.dark .login-box > p,
+    body.dark #passo-2-codigo p { color: var(--text) !important; }
+    body.dark #passo-2-codigo strong { color: #fff !important; }
     body.dark .top-banner { background: #172554 !important; }
     body.dark select, body.dark input, body.dark .btn-sm { background: var(--surface-alt); }
     body.dark .badge-green { background: #14532d; color: #bbf7d0; }
     body.dark .badge-red { background: #7f1d1d; color: #fecaca; }
     body.dark .badge-blue { background: #1e3a8a; color: #bfdbfe; }
 
-        body.dark [style*="background:#fff"],
+    body.dark [style*="background:#fff"],
     body.dark [style*="background: #fff"],
     body.dark [style*="background:#ffffff"],
     body.dark [style*="background:#f8fafc"],
     body.dark [style*="background: #f8fafc"],
     body.dark [style*="background:#f1f5f9"],
-    body.dark [style*="background: #f1f5f9"] {
+    body.dark [style*="background: #f1f5f9"],
+    body.dark [style*="background:white"],
+    body.dark [style*="background: white"],
+    body.dark #ecra-area-cliente [style*="linear-gradient"] {
       background: var(--surface) !important;
       color: var(--text) !important;
       border-color: var(--border) !important;
     }
 
+    body.dark .public-list li { background: var(--surface-alt) !important; }
+
     body.dark .kpi [style*="color:#15803d"],
     body.dark .kpi [style*="color: #15803d"],
     body.dark .kpi [style*="color:#166534"],
-    body.dark .kpi [style*="color: #166534"] {
-      color: #4ade80 !important;
-    }
-
+    body.dark .kpi [style*="color: #166534"] { color: #4ade80 !important; }
     .public-box { max-width: none; width: 100%; margin: 0 0 12px 0; text-align: left; }
     .public-list { list-style: none; padding: 0; margin: 0; }
     .public-list li {
@@ -210,7 +209,7 @@
     @media (max-width: 700px) {
       body { padding: 6px; }
       .banner-logo { height: 30px; }
-      .banner-gorro { top: -4px; left: 13px; width: 18px; height: 12px; }
+      .banner-gorro { top: -4px; left: 11px; width: 18px; height: 12px; }
       .btn-tema { width: 30px; height: 30px; }
       .banner-sub { display: none !important; }
       .banner-otp { font-size: 10.5px !important; padding: 3px 8px !important; }
@@ -256,6 +255,7 @@
       .btn-tema { display: none !important; }
     }
   </style>
+
 
 </head>
 <body>
