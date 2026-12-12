@@ -5,33 +5,97 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Edifício Molares VIII e IX — Portal do Condómino</title>
   <script src="https://www.google.com/recaptcha/api.js" async defer></script>
-  <style>
+<style>
+    :root {
+      --bg: #f1f5f9;
+      --site-bg: #f8fafc;
+      --surface: #fff;
+      --surface-alt: #f1f5f9;
+      --bar-bg: #e2e8f0;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #1e293b;
+      --muted: #475569;
+      --subtle: #64748b;
+      --accent: #1e3a8a;
+      --site-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --card-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    body.dark {
+      --bg: #0b1220;
+      --site-bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #0f172a;
+      --bar-bg: #162032;
+      --border: #334155;
+      --border-strong: #475569;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --subtle: #94a3b8;
+      --accent: #93c5fd;
+      --site-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+      --card-shadow: none;
+    }
+
     * { box-sizing: border-box; }
     html, body { max-width: 100%; overflow-x: hidden; }
-    body { font-family: Arial, sans-serif; background: #f1f5f9; color: #1e293b; margin: 0; padding: 12px; font-size: 15px; }
-    .card { background: #fff; border-radius: 10px; padding: 18px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06); margin-bottom: 12px; border: 1px solid #e2e8f0; width: 100%; max-width: 100%; overflow: hidden; }
+    body { font-family: Arial, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 12px; font-size: 15px; }
+    .card { background: var(--surface); border-radius: 10px; padding: 18px; box-shadow: var(--card-shadow); margin-bottom: 12px; border: 1px solid var(--border); width: 100%; max-width: 100%; overflow: hidden; }
     .login-box { max-width: none; width: 100%; margin: 0 0 12px 0; text-align: center; }
-    h3 { color: #1e3a8a; margin: 0 0 10px 0; font-size: 18px; }
-    label { display: block; text-align: left; font-size: 14px; font-weight: bold; color: #475569; margin-bottom: 4px; }
-    select, input { width: 100%; max-width: 100%; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 16px; margin-bottom: 11px; }
+    h3 { color: var(--accent); margin: 0 0 10px 0; font-size: 18px; }
+    label { display: block; text-align: left; font-size: 14px; font-weight: bold; color: var(--muted); margin-bottom: 4px; }
+    select, input { width: 100%; max-width: 100%; padding: 11px 12px; border: 1px solid var(--border-strong); border-radius: 6px; font-size: 16px; margin-bottom: 11px; background: var(--surface); color: var(--text); }
     .btn-primary, .btn-green { color: #fff; border: none; padding: 13px; border-radius: 6px; font-weight: bold; cursor: pointer; width: 100%; font-size: 16px; }
     .btn-primary { background: #1e3a8a; }
     .btn-green { background: #15803d; }
-    .btn-sm { background: #fff; color: #1e3a8a; border: 1px solid #cbd5e1; padding: 8px 12px; border-radius: 6px; font-size: 13.5px; font-weight: bold; cursor: pointer; text-decoration: none; display: inline-block; white-space: nowrap; }
+    .btn-sm { background: var(--surface); color: var(--accent); border: 1px solid var(--border-strong); padding: 8px 12px; border-radius: 6px; font-size: 13.5px; font-weight: bold; cursor: pointer; text-decoration: none; display: inline-block; white-space: nowrap; }
     .btn-pdf::before { content: "↓ "; font-weight: bold; }
     .txt-mobile { display: none; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
-    .kpi { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 14px; width: 100%; word-break: break-word; }
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; width: 100%; word-break: break-word; }
     table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { padding: 9px 7px; border-bottom: 1px solid #e2e8f0; text-align: left; }
-    th { background: #f1f5f9; color: #475569; }
+    th, td { padding: 9px 7px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: var(--surface-alt); color: var(--muted); }
     .badge { padding: 3px 8px; border-radius: 10px; font-size: 12px; font-weight: bold; white-space: nowrap; }
     .badge-green { background: #dcfce7; color: #166534; }
     .badge-red { background: #fee2e2; color: #991b1b; }
     .badge-blue { background: #dbeafe; color: #1e40af; }
-    footer { margin-top: 14px; padding-top: 10px; font-size: 11.5px; color: #64748b; line-height: 1.45; border-top: 1px solid #cbd5e1; word-break: break-word; }
+    footer { margin-top: 14px; padding-top: 10px; font-size: 11.5px; color: var(--subtle); line-height: 1.45; border-top: 1px solid var(--border-strong); word-break: break-word; }
+
     .banner-logo { height: 38px; width: auto; max-width: 100%; flex-shrink: 0; display: block; }
+    .banner-actions { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .banner-logo-wrap { position: relative; display: inline-flex; align-items: center; flex-shrink: 0; }
+    .banner-gorro {
+      display: none;
+      position: absolute;
+      top: -8px;
+      left: -6px;
+      width: 26px;
+      height: 18px;
+      transform: rotate(-16deg);
+      pointer-events: none;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+    }
+    body.epoca-natal .banner-gorro { display: block; }
+    .btn-tema {
+      background: rgba(255, 255, 255, 0.14);
+      color: inherit;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: bold;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    body.dark .top-banner { background: #172554 !important; }
+    body.dark select, body.dark input, body.dark .btn-sm { background: var(--surface-alt); }
+    body.dark .badge-green { background: #14532d; color: #bbf7d0; }
+    body.dark .badge-red { background: #7f1d1d; color: #fecaca; }
+    body.dark .badge-blue { background: #1e3a8a; color: #bfdbfe; }
 
     .public-box { max-width: none; width: 100%; margin: 0 0 12px 0; text-align: left; }
     .public-list { list-style: none; padding: 0; margin: 0; }
@@ -40,10 +104,10 @@
       justify-content: space-between;
       gap: 10px;
       padding: 8px 0;
-      border-bottom: 1px solid #e2e8f0;
+      border-bottom: 1px solid var(--border);
       font-size: 14px;
     }
-        #passo-1-fracao,
+    #passo-1-fracao,
     #passo-2-codigo,
     .login-box > p {
       max-width: 440px;
@@ -52,13 +116,13 @@
     }
 
     .public-list li:last-child { border-bottom: none; padding-bottom: 0; }
-    .public-list a { color: #1e3a8a; font-weight: bold; text-decoration: none; white-space: nowrap; }
-    .public-note { margin: 10px 0 0 0; font-size: 12.5px; color: #64748b; line-height: 1.45; }
+    .public-list a { color: var(--accent); font-weight: bold; text-decoration: none; white-space: nowrap; }
+    .public-note { margin: 10px 0 0 0; font-size: 12.5px; color: var(--subtle); line-height: 1.45; }
 
-        .footer-wrap { max-width: 1160px; margin: 14px auto 0 auto; }
+    .footer-wrap { max-width: 1160px; margin: 14px auto 0 auto; }
     .footer-contacts {
-      background: #fff;
-      border: 1px solid #e2e8f0;
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 10px 10px 0 0;
       padding: 18px;
       display: grid;
@@ -66,44 +130,44 @@
       gap: 16px 24px;
     }
     .footer-item { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
-    .footer-ico { width: 20px; height: 20px; color: #1e3a8a; flex-shrink: 0; margin-top: 2px; }
+    .footer-ico { width: 20px; height: 20px; color: var(--accent); flex-shrink: 0; margin-top: 2px; }
     .footer-label {
       font-size: 11.5px;
       font-weight: bold;
       letter-spacing: 0.4px;
-      color: #1e293b;
+      color: var(--text);
       text-transform: uppercase;
       margin-bottom: 3px;
     }
-    .footer-val { font-size: 13.5px; color: #475569; line-height: 1.45; word-break: break-word; }
-    .footer-val a { color: #1e3a8a; font-weight: bold; text-decoration: none; }
+    .footer-val { font-size: 13.5px; color: var(--muted); line-height: 1.45; word-break: break-word; }
+    .footer-val a { color: var(--accent); font-weight: bold; text-decoration: none; }
     .footer-bar {
       margin: 0;
       padding: 12px 16px;
-      background: #e2e8f0;
-      border: 1px solid #cbd5e1;
+      background: var(--bar-bg);
+      border: 1px solid var(--border-strong);
       border-top: none;
       border-radius: 0 0 10px 10px;
       text-align: center;
       font-size: 12px;
-      color: #475569;
+      color: var(--muted);
       line-height: 1.45;
     }
     .piquete-nome { display: flex; align-items: center; gap: 8px; min-width: 0; }
-    .piquete-ico { width: 17px; height: 17px; color: #1e3a8a; flex-shrink: 0; }
+    .piquete-ico { width: 17px; height: 17px; color: var(--accent); flex-shrink: 0; }
 
-     .site-card {
+    .site-card {
       max-width: 1220px;
       width: 100%;
       min-height: calc(100vh - 24px);
       margin: 0 auto;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      background: var(--site-bg);
+      border: 1px solid var(--border);
       border-radius: 12px;
       padding: 18px 28px;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      box-shadow: var(--site-shadow);
     }
     .site-card .top-banner,
     .site-card #ecra-area-cliente,
@@ -115,10 +179,12 @@
     }
     .site-card .footer-wrap { margin-top: auto !important; padding-top: 14px; }
     .piquete-tels { text-align: right; flex-shrink: 0; }
-     
+
     @media (max-width: 700px) {
       body { padding: 6px; }
       .banner-logo { height: 30px; }
+      .banner-gorro { top: -6px; left: -5px; width: 21px; height: 15px; }
+      .btn-tema { padding: 5px 8px; font-size: 11.5px; }
       .banner-sub { display: none !important; }
       .banner-otp { font-size: 10.5px !important; padding: 3px 8px !important; }
       .top-banner { padding: 10px 14px !important; margin-bottom: 10px !important; }
@@ -141,7 +207,7 @@
       .txt-mobile { display: inline; }
       .footer-contacts { grid-template-columns: 1fr; gap: 14px; padding: 14px 12px; }
       .footer-bar { padding: 10px 12px; font-size: 11.5px; }
-       .site-card {
+      .site-card {
         min-height: calc(100vh - 12px);
         padding: 10px;
         border-radius: 8px;
@@ -149,21 +215,72 @@
       .piquete-tels { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
       .tel-sep { display: none; }
     }
-    
+
+    @media (max-width: 420px) {
+      .banner-otp { display: none !important; }
+    }
+
     @media (max-width: 360px) {
       .g-recaptcha { transform: scale(0.82); transform-origin: center; }
     }
+
+    @media print {
+      body.dark, body.dark * { background: #fff !important; color: #000 !important; border-color: #cbd5e1 !important; box-shadow: none !important; }
+      .btn-tema { display: none !important; }
+    }
   </style>
+
 </head>
 <body>
+
+<script>
+  const TEMA_KEY = 'molares_portal_tema';
+
+  function aplicarTema(escuro) {
+    document.body.classList.toggle('dark', escuro);
+    const btn = document.getElementById('btn-tema');
+    if (btn) btn.textContent = escuro ? 'Claro' : 'Escuro';
+  }
+
+  function alternarTema() {
+    const escuro = !document.body.classList.contains('dark');
+    try { localStorage.setItem(TEMA_KEY, escuro ? 'dark' : 'light'); } catch (e) {}
+    aplicarTema(escuro);
+  }
+
+  try {
+    const guardado = localStorage.getItem(TEMA_KEY);
+    const pref = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (guardado ? guardado === 'dark' : pref) document.body.classList.add('dark');
+    const hoje = new Date();
+    if (hoje.getMonth() === 11 || (hoje.getMonth() === 0 && hoje.getDate() <= 6)) {
+      document.body.classList.add('epoca-natal');
+    }
+  } catch (e) {}
+
+  document.addEventListener('DOMContentLoaded', () => {
+    aplicarTema(document.body.classList.contains('dark'));
+  });
+</script>
+  
   <div class="site-card">
 
   <div class="top-banner" style="max-width:1160px; margin:0 auto 14px auto; background:#1e3a8a; color:#fff; padding:12px 16px; border-radius:8px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
     <div style="display:flex; align-items:center; gap:10px; min-width:0;">
-      <img src="./logo.png" alt="Edifício Molares VIII e IX" class="banner-logo">
+      <span class="banner-logo-wrap">
+        <img src="./logo.png" alt="Edifício Molares VIII e IX" class="banner-logo">
+        <svg class="banner-gorro" viewBox="0 0 40 28" aria-hidden="true">
+          <path d="M5 21 C10 6, 26 4, 35 13 L28 21 Z" fill="#dc2626"/>
+          <rect x="3" y="19" width="27" height="5.5" rx="2.75" fill="#fff"/>
+          <circle cx="35.5" cy="14" r="3.5" fill="#fff"/>
+        </svg>
+      </span>
       <span class="banner-sub" style="font-size:12.5px; color:#bfdbfe; border-left:1px solid rgba(255,255,255,0.25); padding-left:10px;">Portal do Condómino</span>
     </div>
-    <span class="banner-otp" style="background:#2563eb; padding:4px 10px; border-radius:12px; font-size:11px; font-weight:bold; white-space:nowrap;">Acesso Seguro OTP</span>
+    <div class="banner-actions">
+      <span class="banner-otp" style="background:#2563eb; padding:4px 10px; border-radius:12px; font-size:11px; font-weight:bold; white-space:nowrap;">Acesso Seguro OTP</span>
+      <button id="btn-tema" type="button" class="btn-tema" onclick="alternarTema()">Escuro</button>
+    </div>
   </div>
 
   <div id="ecra-login">
