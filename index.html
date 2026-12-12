@@ -93,7 +93,7 @@
     .btn-tema:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
     .btn-tema:focus:not(:focus-visible) { outline: none; }
 
-    body.dark .login-box > p,
+        body.dark .login-box > p,
     body.dark #passo-2-codigo p { color: var(--text) !important; }
     body.dark #passo-2-codigo strong { color: #fff !important; }
     body.dark .top-banner { background: #172554 !important; }
@@ -102,22 +102,15 @@
     body.dark .badge-red { background: #7f1d1d; color: #fecaca; }
     body.dark .badge-blue { background: #1e3a8a; color: #bfdbfe; }
 
-    body.dark [style*="background:#fff"],
-    body.dark [style*="background: #fff"],
-    body.dark [style*="background:#ffffff"],
-    body.dark [style*="background:#f8fafc"],
-    body.dark [style*="background: #f8fafc"],
-    body.dark [style*="background:#f1f5f9"],
-    body.dark [style*="background: #f1f5f9"],
-    body.dark [style*="background:white"],
-    body.dark [style*="background: white"],
-    body.dark #ecra-area-cliente [style*="linear-gradient"] {
-      background: var(--surface) !important;
-      color: var(--text) !important;
-      border-color: var(--border) !important;
+    body.dark .card[style*="background:#eff6ff"] {
+      background: #172554 !important;
+      border-color: #1e40af !important;
     }
-
-    body.dark .public-list li { background: var(--surface-alt) !important; }
+    body.dark .card[style*="background:#eff6ff"] > div[style*="background:#fff"] {
+      background: var(--surface-alt) !important;
+      border-color: var(--border) !important;
+      color: var(--text) !important;
+    }
 
     body.dark .kpi [style*="color:#15803d"],
     body.dark .kpi [style*="color: #15803d"],
@@ -133,6 +126,7 @@
       border-bottom: 1px solid var(--border);
       font-size: 14px;
     }
+
     #passo-1-fracao,
     #passo-2-codigo,
     .login-box > p {
