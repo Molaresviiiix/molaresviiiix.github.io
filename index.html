@@ -67,30 +67,35 @@
     .banner-logo { height: 38px; width: auto; max-width: 100%; flex-shrink: 0; display: block; }
     .banner-actions { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .banner-logo-wrap { position: relative; display: inline-flex; align-items: center; flex-shrink: 0; }
-    .banner-gorro {
-      display: none;
-      position: absolute;
-      top: -8px;
-      left: -6px;
-      width: 26px;
-      height: 18px;
-      transform: rotate(-16deg);
-      pointer-events: none;
-      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
-    }
-    body.epoca-natal .banner-gorro { display: block; }
-    .btn-tema {
-      background: rgba(255, 255, 255, 0.14);
-      color: inherit;
-      border: 1px solid rgba(255, 255, 255, 0.32);
-      padding: 6px 10px;
-      border-radius: 6px;
-      font-size: 12.5px;
-      font-weight: bold;
-      cursor: pointer;
-      white-space: nowrap;
-    }
+.banner-gorro {
+  display: none;
+  position: absolute;
+  top: -5px;
+  left: 11px;
+  width: 22px;
+  height: 15px;
+  transform: rotate(10deg);
+  pointer-events: none;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+}
+ body.epoca-natal .banner-gorro { display: block; }
+ .btn-tema {
+  background: rgba(255, 255, 255, 0.14);
+  color: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
 
+  body.dark .login-box > p {
+  color: var(--text) !important;
+}
     body.dark .top-banner { background: #172554 !important; }
     body.dark select, body.dark input, body.dark .btn-sm { background: var(--surface-alt); }
     body.dark .badge-green { background: #14532d; color: #bbf7d0; }
@@ -183,8 +188,8 @@
     @media (max-width: 700px) {
       body { padding: 6px; }
       .banner-logo { height: 30px; }
-      .banner-gorro { top: -6px; left: -5px; width: 21px; height: 15px; }
-      .btn-tema { padding: 5px 8px; font-size: 11.5px; }
+      .banner-gorro { top: -4px; left: 8px; width: 18px; height: 12px; }
+      .btn-tema { width: 30px; height: 30px; }
       .banner-sub { display: none !important; }
       .banner-otp { font-size: 10.5px !important; padding: 3px 8px !important; }
       .top-banner { padding: 10px 14px !important; margin-bottom: 10px !important; }
@@ -236,11 +241,17 @@
 <script>
   const TEMA_KEY = 'molares_portal_tema';
 
-  function aplicarTema(escuro) {
-    document.body.classList.toggle('dark', escuro);
-    const btn = document.getElementById('btn-tema');
-    if (btn) btn.textContent = escuro ? 'Claro' : 'Escuro';
-  }
+const ICO_SOL = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+const ICO_LUA = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+
+function aplicarTema(escuro) {
+  document.body.classList.toggle('dark', escuro);
+  const btn = document.getElementById('btn-tema');
+  if (!btn) return;
+  btn.innerHTML = escuro ? ICO_SOL : ICO_LUA;
+  btn.setAttribute('aria-label', escuro ? 'Mudar para modo claro' : 'Mudar para modo escuro');
+  btn.title = escuro ? 'Modo claro' : 'Modo escuro';
+}
 
   function alternarTema() {
     const escuro = !document.body.classList.contains('dark');
@@ -279,7 +290,7 @@
     </div>
     <div class="banner-actions">
       <span class="banner-otp" style="background:#2563eb; padding:4px 10px; border-radius:12px; font-size:11px; font-weight:bold; white-space:nowrap;">Acesso Seguro OTP</span>
-      <button id="btn-tema" type="button" class="btn-tema" onclick="alternarTema()">Escuro</button>
+      <button id="btn-tema" type="button" class="btn-tema" onclick="alternarTema()" aria-label="Alternar tema" title="Alternar tema"></button>
     </div>
   </div>
 
