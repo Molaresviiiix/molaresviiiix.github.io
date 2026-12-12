@@ -82,7 +82,7 @@
  .btn-tema {
   background: rgba(255, 255, 255, 0.14);
   color: inherit;
-  border: 1px solid rgba(255, 255, 255, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   width: 34px;
   height: 34px;
   padding: 0;
@@ -92,6 +92,9 @@
   justify-content: center;
   cursor: pointer;
 }
+
+.btn-tema:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
+.btn-tema:focus:not(:focus-visible) { outline: none; }  
 
   body.dark .login-box > p {
   color: var(--text) !important;
